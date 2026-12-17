@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sokkai splash</title>
+<style>
+  :root{--bg:#F5F2F2}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+  .stage{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg)}
+  .lockup{width:min(58vw,34vh);display:block}
+  @media (orientation:landscape){.lockup{width:min(34vw,60vh)}}
+  .logo{display:block;width:100%;height:auto;overflow:visible}
+  .breathe{transform-origin:50% 50%}
+  /* ---- intro (only while .play is set) ---- */
+  .play .halo{transform-box:fill-box;transform-origin:50% 50%;animation:haloIn 1.4s cubic-bezier(.22,.7,.2,1) 0s both,haloPulse 3.6s ease-in-out 2.05s infinite alternate}
+  @keyframes haloIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+  @keyframes haloPulse{from{opacity:1;transform:none}to{opacity:.55;transform:scale(1.08)}}
+  .play .breathe{animation:breathe 3.2s ease-in-out 2.05s infinite alternate}
+  @keyframes breathe{from{transform:none}to{transform:scale(1.014)}}
+    .play .mSymr{animation:wUp 1.2s cubic-bezier(.4,0,.2,1) .30s both}
+  @keyframes wUp{from{transform:translateY(65.45px)}to{transform:none}}
+  .play .sym{transform-box:fill-box;transform-origin:50% 60%;animation:symIn 1.3s cubic-bezier(.22,.7,.2,1) .30s both}
+  @keyframes symIn{from{transform:translateY(5px) scale(.965)}to{transform:none}}
+  .play .mWordr{animation:wRight .85s cubic-bezier(.4,0,.2,1) 1.15s both}
+  @keyframes wRight{from{transform:translateX(-91.84px)}to{transform:none}}
+  .play .word{animation:wordIn .7s cubic-bezier(.22,.7,.2,1) 1.15s both}
+  @keyframes wordIn{from{transform:translateY(3px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.play *{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage play" id="sokkai-splash">
+  <div class="lockup breathe">
+    <svg class="logo" viewBox="-5.08 -5.25 84.28 83.09" role="img" aria-label="Sokkai" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="halo"><stop offset="0" stop-color="#A03356" stop-opacity=".10"/><stop offset="1" stop-color="#A03356" stop-opacity="0"/></radialGradient><linearGradient id="gmSym" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2001" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="mSym" maskUnits="userSpaceOnUse" x="7.71" y="-7.25" width="57.51" height="66.35"><rect class="mSymr" x="7.71" y="-13.34" width="57.51" height="70.45" fill="url(#gmSym)"/></mask><linearGradient id="gmWord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.8741" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mWord" maskUnits="userSpaceOnUse" x="-7.08" y="43.70" width="88.28" height="36.14"><rect class="mWordr" x="-3.08" y="43.70" width="91.84" height="36.14" fill="url(#gmWord)"/></mask></defs>
+      <circle class="halo" cx="37.06" cy="36.30" r="44.81" fill="url(#halo)"/>
+      <g mask="url(#mSym)"><g class="sym"><path d="M 41.5341,6.61338 C 40.9328,6.9474 40.532,6.84719 40.3316,6.31276 C 40.6656,6.9808 40.0978,7.44842 38.6281,7.71564 C 39.9642,7.78244 40.9328,7.41502 41.5341,6.61338 M 29.2088,1.90372 C 22.0942,4.50906 19.0881,10.5214 20.992,16.5337 C 22.3948,20.876 24.7664,24.1159 28.1065,26.2537 C 19.0881,17.0347 26.6035,11.0224 32.716,2.40475 C 35.1209,9.01831 26.1024,14.0286 25.8018,20.1411 C 25.8018,26.0532 33.1168,27.8569 40.8326,30.1617 C 47.6466,33.0676 51.1538,38.5789 49.8511,43.8898 C 52.6569,35.0717 45.6425,30.0615 33.9185,25.0512 C 25.6014,19.0389 39.1292,14.0286 34.4195,2.00393 C 36.8912,1.87032 38.6949,2.57176 39.8306,4.10824 C 38.3609,4.04144 37.4925,4.87648 37.2252,6.61338 C 37.9601,5.1437 38.8953,4.54247 40.031,4.80968 C 40.7658,5.61132 42.3691,6.21256 44.8409,6.61338 C 45.3085,6.9474 45.0747,7.58203 44.1394,8.51728 C 43.8722,8.8513 43.5716,8.71769 43.2376,8.11646 C 43.3044,9.05171 43.8054,9.18532 44.7407,8.51728 L 45.6425,9.31893 L 44.8409,10.9222 C 45.9097,10.321 46.4441,10.5882 46.4441,11.7239 C 48.2478,13.0599 48.3481,13.9618 46.7448,14.4294 C 41.6343,16.5337 39.0289,17.5358 39.0289,21.8446 C 39.1292,25.0512 44.1394,26.5543 48.1476,28.7588 C 55.162,34.0697 52.9575,42.0861 48.1476,49.2007 C 47.9472,44.5913 44.2396,41.3847 41.1333,41.3847 C 35.1209,40.7834 31.1127,47.0964 25.902,46.6956 C 17.585,45.8939 18.086,36.0738 26.3028,33.0676 C 34.6199,30.0615 42.6363,37.5769 48.3481,44.1904 C 40.1312,33.0676 30.1107,27.0553 21.6934,29.9613 C 11.0716,33.5687 16.0819,45.0923 25.2006,46.896 C 30.6117,47.898 35.1209,44.5913 38.0269,44.9921 C 42.6363,44.9921 45.1415,48.5995 47.9472,49.4011 L 46.5444,51.1046 C 57.1661,43.0882 60.1723,35.0717 54.16,29.0594 C 50.1517,25.0512 45.1415,25.0512 42.8368,24.45 C 39.1292,23.0471 40.1312,19.5399 42.937,17.2352 C 46.4107,15.7655 48.2144,14.6632 48.3481,13.9284 C 48.8825,12.9931 48.4817,12.1915 47.1456,11.5234 L 47.0454,10.4212 L 46.4441,10.0204 L 46.4441,9.11852 L 45.3419,8.41708 C 46.2103,7.14781 46.0433,6.37957 44.8409,6.11235 C 42.3691,5.91194 40.6322,4.90989 39.6302,3.10619 C 36.624,0.500845 33.1168,-0.000182033 29.2088,1.90372" fill="#A03356" fill-rule="evenodd" clip-rule="evenodd"/></g></g><g mask="url(#mWord)"><g class="word"><path d="M 63.7797,63.4299 L 63.7797,68.2397 C 62.0428,70.1771 60.5063,70.4777 59.1702,69.1416 C 57.8342,67.1375 59.3707,65.2336 63.7797,63.4299 M 71.2951,58.7202 L 67.8881,59.8225 C 68.7566,60.0229 69.1574,60.7911 69.0906,62.1272 L 69.1908,69.6426 C 69.8588,71.3127 71.1949,71.4797 73.199,70.1437 C 71.9297,70.7449 71.2951,70.4443 71.2951,69.2418 L 71.2951,58.7202 M 57.9678,59.6221 C 56.7653,60.7577 56.5649,61.7264 57.3665,62.528 C 59.9051,58.7202 61.9092,57.8852 63.3789,60.0229 C 63.8465,60.8913 64.0135,61.8934 63.8799,63.0291 C 58.402,64.2983 55.8969,66.2022 56.3645,68.7408 C 57.567,71.6801 60.0387,71.6801 63.7797,68.7408 C 64.1137,71.0121 65.4832,71.4463 67.8881,70.0434 C 66.6857,70.7115 66.0844,70.5111 66.0844,69.4422 L 66.0844,62.027 C 65.6836,58.4196 62.978,57.618 57.9678,59.6221 M 24.5994,58.4196 C 30.1107,58.4196 30.1107,70.7449 24.5994,70.7449 C 19.0881,70.7449 19.0881,58.4196 24.5994,58.4196 M 24.5994,58.2192 C 16.0819,58.2192 16.0819,71.1457 24.5994,71.1457 C 33.6178,71.1457 33.6178,58.2192 24.5994,58.2192 M 70.1928,54.712 C 69.8208,54.712 69.464,54.8598 69.2009,55.1229 C 68.9378,55.386 68.79,55.7428 68.79,56.1149 C 68.79,56.487 68.9378,56.8438 69.2009,57.1069 C 69.464,57.37 69.8208,57.5178 70.1928,57.5178 C 70.5649,57.5178 70.9217,57.37 71.1848,57.1069 C 71.4479,56.8438 71.5957,56.487 71.5957,56.1149 C 71.5957,55.7428 71.4479,55.386 71.1848,55.1229 C 70.9217,54.8598 70.5649,54.712 70.1928,54.712 M 31.7139,53.1087 C 32.5156,53.1087 32.9164,53.4761 32.9164,54.211 L 32.9164,69.342 C 32.9164,70.01 32.5156,70.4109 31.7139,70.5445 L 36.3234,70.5445 C 35.5218,70.4109 35.1209,70.01 35.1209,69.342 L 35.1209,65.2336 L 36.624,63.7305 C 39.6302,68.674 42.6029,71.2793 45.5423,71.5465 L 50.3522,71.8471 C 46.8784,71.5131 44.1394,69.9432 42.1353,67.1375 L 38.0269,62.4278 L 44.8409,55.8143 L 44.8409,69.1416 C 44.8409,70.0769 45.9431,70.5445 48.1476,70.5445 C 47.4796,70.2773 47.1456,69.9432 47.1456,69.5424 L 47.1456,65.434 L 48.5485,64.0311 C 51.6214,69.4422 54.4606,71.6801 57.0659,70.7449 C 55.7967,70.3441 53.9262,68.2063 51.4544,64.3317 L 50.0515,62.7284 C 52.1225,60.6575 53.993,59.2881 55.663,58.62 C 53.993,58.62 51.1538,60.6575 47.1456,64.7326 L 47.1456,52.5075 L 35.2211,64.5321 L 35.1209,52.1067 L 31.7139,53.1087 M 8.8671,51.7058 C 2.05313,51.7058 0.550045,58.119 5.1595,60.0229 L 11.272,62.4278 C 18.086,65.1334 14.0778,71.6467 7.56443,70.8451 C 3.55621,70.1437 1.85272,65.6344 3.95703,62.8287 C -1.95509,64.6324 1.05107,71.6467 10.4704,71.2459 C 17.585,70.7449 19.4889,63.9309 12.6749,60.1231 L 7.66463,58.3194 C 2.05313,55.6139 6.56237,50.1026 10.6708,52.2069 C 12.9421,52.8081 14.4786,54.1442 15.2802,56.2151 C 16.1487,53.1421 14.011,51.639 8.8671,51.7058" fill="#A03356" fill-rule="evenodd" clip-rule="evenodd"/></g></g>
+    </svg>
+  </div>
+</div>
+<script>
+  /* Fires once the intro has finished: hide the native splash / route into the app here. */
+  const stage = document.getElementById('sokkai-splash');
+  const DONE_MS = 2050;
+  let timer;
+  function start() {
+    clearTimeout(timer);
+    timer = setTimeout(() => window.dispatchEvent(new CustomEvent('sokkai:splash-done')), DONE_MS);
+  }
+  window.sokkaiSplash = {
+    replay() {
+      stage.classList.remove('play'); void stage.offsetWidth;
+      requestAnimationFrame(() => { stage.classList.add('play'); start(); });
+    }
+  };
+  start();
+</script>
+</body>
+</html>
