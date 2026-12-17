@@ -20,3 +20,13 @@ Each folder in `animated/` has:
 3. On `sokkai:splash-done`, remove the overlay or navigate into the app.
 
 Native iOS and Android launch screens cannot animate, which is why the animation lives in the web layer.
+
+## Logo picker
+
+`picker/index.html` is a self-contained page for trying the blob-and-dot Sokkai logo in different styles. Open it in a browser; it loads its fonts from Google Fonts.
+
+- **Colours:** the 13 Sokkai app themes (Figma, Softer and New). The blob and dot use the theme's Kai colour. The wordmark is a deeper shade of that same colour, darkened only until it reads (3:1 contrast).
+- **Typography:** Jost Medium (current wordmark), DM Sans, Plus Jakarta Sans, Fraunces, Nunito, Google Sans Flex, and five script faces (Courgette, Norican, Leckerli One, Kaushan Script, Yellowtail).
+- **Splash screen:** the logo on a phone launch screen, with the flower-line background from the Botanical concept (theme-coloured radial gradient, 12 petals at 10% opacity) or a plain light background.
+
+The last colour, font and splash background chosen are remembered in the browser.

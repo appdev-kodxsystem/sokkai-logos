@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokkai logo picker</title>
+<meta name="claude:search" content="A logo style picker for the Sokkai blob-and-dot logo. Choose one of the Sokkai colour themes and typefaces from two separate drop-down menus, and the logo redraws live. The logo is also shown on a phone splash screen in the same theme, with an optional flower-line background. Works like a brand colourway and font switcher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Plus+Jakarta+Sans:wght@500&family=Fraunces:opsz,wght@9..144,500&family=Nunito:wght@500&family=Google+Sans+Flex:wght@500&family=Courgette&family=Norican&family=Leckerli+One&family=Kaushan+Script&family=Yellowtail&family=Gilda+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f5,#1c1619);--panel:light-dark(#ffffff,#271f23);--ink:light-dark(#2b1d24,#f3e9ee);--muted:light-dark(#76646d,#b9a7b0);--line:light-dark(#e2d5da,#3d3036);--acc:light-dark(#b23a64,#f28db2);--hi:light-dark(#f7eef2,#33282d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:24px 20px 40px}
+h1{font:400 32px/1.05 "Gilda Display",serif;margin:0 0 16px}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.dd{position:relative}
+.dd>span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.dd>button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:0 40px 0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.dd>button:focus-visible,.dd li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dd ul{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;max-height:min(420px,60vh);overflow:auto}
+.dd ul[hidden]{display:none}
+.dd li{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:10px;cursor:pointer}
+.dd li:hover,.dd li.on{background:var(--hi)}
+.dd li[aria-selected=true]{font-weight:500}
+.dots{display:flex;flex:none}.dots i{width:22px;height:22px;border-radius:50%;margin-right:-6px;border:2px solid var(--panel)}
+.fprev{font-size:24px;line-height:1.1;flex:none;width:96px}
+.fname{font-size:14px;color:var(--muted)}
+#stage{border-radius:24px;display:grid;place-items:center;padding:clamp(16px,5vw,48px);transition:background .3s}
+#logo{width:min(100%,560px);height:auto;display:block}
+.views{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.views{grid-template-columns:minmax(0,1fr)}}
+.views h2{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 8px}
+#stage{min-height:100%}
+.phone{width:min(100%,280px);margin:auto;aspect-ratio:9/19.5;border:10px solid #1d1a1c;border-radius:46px;position:relative;overflow:hidden;box-shadow:0 18px 40px #0002;transition:background .3s}
+.phone .bar2{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:6px 22px 0;font:600 13px/1 "DM Sans",sans-serif}
+.phone .island{position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#1d1a1c}
+.phone .sig{display:flex;gap:4px;align-items:center}.phone .sig i{display:block;width:16px;height:9px;border-radius:2px;border:1.5px solid currentColor;opacity:.9}
+.phone .flower{position:absolute;width:195%;left:-47.4%;top:-8.3%;height:auto;opacity:.1;fill:none;stroke-width:.35;display:none;animation:spin 90s linear infinite}
+.phone.fl .flower{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;margin:0 0 10px}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.phone #splash{position:absolute;left:50%;top:47%;width:64%;transform:translate(-50%,-50%);height:auto}
+.phone .home{position:absolute;bottom:8px;left:50%;width:36%;height:5px;margin-left:-18%;border-radius:3px;opacity:.85}
+@media(prefers-reduced-motion:reduce){#stage,.phone{transition:none}.phone .flower{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sokkai logo picker</h1>
+  <div class="bar">
+    <div class="dd" id="ddc"><span id="lc">Colours</span><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lc"></button><ul role="listbox" hidden tabindex="-1"></ul></div>
+    <div class="dd" id="ddf"><span id="lf">Typography</span><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lf"></button><ul role="listbox" hidden tabindex="-1"></ul></div>
+  </div>
+  <div class="views">
+    <section aria-label="Logo">
+      <h2>Logo</h2>
+  <div id="stage">
+    <svg id="logo" viewBox="40 25 620 550" role="img" aria-label="Sokkai logo">
+      <defs id="defs"></defs>
+      <path id="blob" d="M637.6 311.2C639.9 324.6 640.5 338.9 638.9 352.4C637.3 365.9 633.1 379.6 627.9 392.2C622.7 404.8 615.8 417.1 607.8 428.1C599.8 439.0 590.2 449.3 579.8 457.9C569.3 466.5 556.9 473.5 545.3 479.8C533.7 486.1 521.3 490.7 510.1 495.7C498.9 500.7 488.4 505.2 478.1 509.9C467.8 514.6 458.2 519.3 448.3 523.8C438.5 528.2 428.8 532.6 418.9 536.6C409.1 540.6 399.2 545.0 389.0 547.8C378.7 550.7 368.1 551.9 357.5 553.6C346.9 555.2 336.3 557.0 325.6 557.7C314.8 558.3 304.0 558.1 293.1 557.6C282.3 557.0 271.3 556.2 260.3 554.6C249.4 552.9 238.5 550.6 227.6 547.7C216.7 544.8 205.7 541.5 195.1 537.2C184.5 532.9 174.1 527.6 163.9 521.8C153.8 516.0 143.4 509.9 134.3 502.4C125.2 495.0 116.9 486.2 109.4 477.1C101.9 467.9 95.0 458.0 89.1 447.7C83.3 437.4 78.3 426.4 74.3 415.3C70.3 404.1 67.7 392.4 65.3 380.9C62.8 369.4 60.6 357.8 59.4 346.2C58.2 334.6 58.1 322.9 58.1 311.2C58.1 299.5 58.3 287.8 59.4 276.1C60.4 264.5 62.1 252.8 64.3 241.2C66.5 229.5 69.0 217.8 72.4 206.3C75.9 194.8 79.8 183.3 84.8 172.2C89.8 161.1 95.7 150.2 102.2 139.8C108.8 129.4 115.7 118.8 124.0 109.7C132.4 100.5 142.2 92.5 152.1 85.1C162.0 77.7 172.6 70.9 183.6 65.2C194.5 59.6 206.1 54.6 217.8 51.1C229.6 47.6 241.9 45.4 254.0 44.1C266.1 42.8 278.4 42.8 290.3 43.5C302.3 44.2 314.2 45.7 325.6 48.2C337.0 50.7 348.3 54.0 358.9 58.4C369.4 62.7 379.6 68.2 389.1 74.0C398.6 79.8 407.6 86.3 415.9 93.1C424.2 100.0 431.8 107.5 438.8 115.0C445.9 122.5 452.0 130.7 458.3 138.2C464.6 145.8 470.2 153.2 476.5 160.2C482.8 167.2 488.1 174.3 496.1 180.3C504.2 186.3 513.3 190.9 524.8 196.2C536.2 201.5 552.3 205.1 564.9 212.1C577.4 219.0 589.9 227.7 599.9 237.7C609.9 247.6 618.7 259.5 625.0 271.8C631.3 284.0 635.3 297.7 637.6 311.2Z"/>
+      <circle id="dot" cx="536.8" cy="143.2" r="23"/>
+      <text id="word" x="336" y="350" text-anchor="middle">Sokkai</text>
+    </svg>
+  </div>
+    </section>
+    <section aria-label="Splash screen">
+      <div class="sp-head"><h2>Splash screen</h2><div class="seg" id="bgseg" role="group" aria-label="Splash background"><button type="button" data-bg="flower">Flower</button><button type="button" data-bg="plain">Plain</button></div></div>
+      <div class="phone" id="phone">
+        <svg class="flower" id="flower" viewBox="-100 -100 200 200" aria-hidden="true"><path transform="rotate(0)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(30)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(60)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(90)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(120)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(150)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(180)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(210)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(240)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(270)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(300)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/><path transform="rotate(330)" d="M0 0C22 -29.4 20.9 -78.4 0 -98C-20.9 -78.4 -22 -29.4 0 0Z"/></svg>
+        <div class="bar2" id="pbar"><span>9:41</span><span class="sig"><i></i></span></div>
+        <div class="island"></div>
+        <svg id="splash" viewBox="40 25 620 550" role="img" aria-label="Sokkai logo on the splash screen"></svg>
+        <div class="home" id="phome"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+{
+const C=[
+ {g:"Figma",n:"Lavender",accent:"#6B4E8F",tp:"#251E33",ts:"#6A6182",tm:"#5A5170",bg:"#F5F2F7",tint:"#F0ECF5",soft:"#EAE6EF",kai:"#B5A6C7",line:"#E4E1E7",of:"#8A5FCF",ot:"#2D2043"},
+ {g:"Figma",n:"Mint",accent:"#366457",tp:"#152420",ts:"#506B64",tm:"#3B524C",bg:["#EEF5F3","#EBEBEB"],tint:"#E3F0ED",soft:"#E3E9E7",kai:"#9AB2AB",line:"#DDE4E2",of:"#28846A",ot:"#142B24"},
+ {g:"Figma",n:"Rose",accent:"#A03356",tp:"#2C1B22",ts:"#7C6570",tm:"#6B5560",bg:"#F5F2F2",tint:"#EFE5E7",soft:"#F2E2E7",kai:"#D099AA",line:"#E5E1E1",of:"#C4587E",ot:"#34202A"},
+ {g:"Figma",n:"Terracotta",accent:"#96412C",tp:"#2B1F19",ts:"#766158",tm:"#5C4A42",bg:"#F4F3F2",tint:"#F0EDEB",soft:"#F0E4E1",kai:"#CAA096",line:"#E4E2E1",of:"#B65D37",ot:"#36221A"},
+ {g:"Figma",n:"Indigo",accent:"#21218D",tp:"#14144A",ts:"#5E5F8C",tm:"#4B4C7A",bg:"#F7F5FA",tint:"#E8E6F2",soft:"#E0E0EF",kai:"#9090C6",line:"#E5E3EC",of:"#8C8DC6",ot:"#14144A"},
+ {g:"Softer",n:"Soft lilac",accent:"#7559A0",tp:"#2E2840",ts:"#6E6885",tm:"#5F5873",bg:"#F8F6FB",tint:"#F2EEF8",soft:"#ECE8F2",kai:"#BAACD0",line:"#E8E6EC",of:"#B39BDA",ot:"#4A3A66"},
+ {g:"Softer",n:"Sage",accent:"#4D7768",tp:"#1F2F2A",ts:"#5C7068",tm:"#4C5F58",bg:"#F4F8F6",tint:"#E7F1EC",soft:"#E6ECEA",kai:"#A6BBB4",line:"#E3E8E6",of:"#86B8A5",ot:"#28463C"},
+ {g:"Softer",n:"Blush",accent:"#A4566F",tp:"#33242A",ts:"#7C6870",tm:"#6A585F",bg:"#FBF6F6",tint:"#F8ECEF",soft:"#F2E7EB",kai:"#D2AAB7",line:"#EBE5E6",of:"#E0A0B3",ot:"#5A2E3D"},
+ {g:"Softer",n:"Clay",accent:"#9C5D47",tp:"#33261F",ts:"#7A6960",tm:"#685850",bg:"#FAF7F3",tint:"#F4EBE4",soft:"#F1E8E5",kai:"#CEAEA3",line:"#EAE6E2",of:"#D9A387",ot:"#583426"},
+ {g:"Softer",n:"Dusk",accent:"#4D57A3",tp:"#1F2247",ts:"#646990",tm:"#52577D",bg:"#F7F7FC",tint:"#EDEEF9",soft:"#E6E7F2",kai:"#A6ABD1",line:"#E6E6EE",of:"#A3AAE3",ot:"#2A2F66"},
+ {g:"New",n:"Lagoon",accent:"#2F6F7C",tp:"#16303A",ts:"#58727C",tm:"#475F68",bg:"#F3F8F9",tint:"#E3F0F2",soft:"#E2EBED",kai:"#97B7BE",line:"#E1E8EA",of:"#7DBAC6",ot:"#173A44"},
+ {g:"New",n:"Plum and peach",accent:"#8A4566",tp:"#35232C",ts:"#7E6872",tm:"#6B5660",bg:"#FDF7F3",tint:"#FAEBE3",soft:"#EFE5EA",kai:"#C4A2B2",line:"#EDE6E3",of:"#F0A98E",ot:"#4A2238"},
+ {g:"New",n:"Olive grove",accent:"#5E6B39",tp:"#272B1C",ts:"#6A6F5B",tm:"#585D49",bg:"#F7F7F1",tint:"#EDEFE1",soft:"#E8EAE3",kai:"#AEB59C",line:"#E6E7E0",of:"#AEBB79",ot:"#30381F"}
+];
+const F=[
+ {n:"Jost Medium",note:"Current wordmark",css:'"Jost",sans-serif',w:500},
+ {n:"DM Sans",note:"From the Figma file",css:'"DM Sans",sans-serif',w:500},
+ {n:"Plus Jakarta Sans",note:"Modern, friendly",css:'"Plus Jakarta Sans",sans-serif',w:500,ls:-1},
+ {n:"Fraunces",note:"Soft serif, botanical",css:'"Fraunces",serif',w:500},
+ {n:"Nunito",note:"Rounded, gentle",css:'"Nunito",sans-serif',w:500,ls:-2},
+ {n:"Google Sans Flex",note:"Variable version, slightly rounder",css:'"Google Sans Flex",sans-serif',w:500},
+ {n:"Courgette",note:"Closest to the Flo logo lettering",css:'"Courgette",cursive'},
+ {n:"Norican",note:"Flo-like swash F",css:'"Norican",cursive'},
+ {n:"Leckerli One",note:"Flo-like heavy brush",css:'"Leckerli One",cursive'},
+ {n:"Kaushan Script",note:"Script, brush-pen texture",css:'"Kaushan Script",cursive'},
+ {n:"Yellowtail",note:"Script, slimmer and retro",css:'"Yellowtail",cursive'}
+];
+const $=i=>document.getElementById(i);
+const S={c:0,f:0,bg:"flower"};
+try{Object.assign(S,JSON.parse(localStorage.getItem("sokkai-pick5")||"{}"))}catch(e){}
+S.c=Math.min(C.length-1,S.c|0);S.f=Math.min(F.length-1,S.f|0);
+const chip=v=>Array.isArray(v)?`linear-gradient(135deg,${v[0]},${v[1]})`:v;
+const grad=(v,id)=>Array.isArray(v)?`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${v[0]}"/><stop offset="1" stop-color="${v[1]}"/></linearGradient>`:"";
+const fill=(v,id)=>Array.isArray(v)?`url(#${id})`:v;
+const fstyle=f=>`font-family:${f.css.replace(/"/g,"'")};font-style:${f.it?"italic":"normal"};font-weight:${f.w||400}`;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const lum=h=>{const c=hx(h).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const A=lum(a),B=lum(b);return (Math.max(A,B)+.05)/(Math.min(A,B)+.05)};
+function hsl(h){const[r,g,b]=hx(h),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let H=0,S=0;if(d){S=d/(1-Math.abs(2*l-1));H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}return[H,S,l]}
+function hex(H,S,L){const k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return"#"+[0,8,4].map(n=>Math.round(f(n)*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
+/* Text tone: same hue as the shape, a little richer, darkened only until it reads (3:1, the large-text level) */
+function tone(shape){const[H,S,L]=hsl(shape);const s2=Math.min(1,S*1.1+.03);for(let l=L;l>0;l-=.005){const t=hex(H,s2,l);if(cr(t,shape)>=3.1)return t}return hex(H,s2,.25)}
+for(const c of C)c.txt=tone(c.kai);
+const mixW=(h,t)=>"#"+hx(h).map(x=>Math.round((x+(1-x)*t)*255).toString(16).padStart(2,"0")).join("");
+const dots=c=>`<span class="dots"><i style="background:${c.kai}"></i><i style="background:${c.txt}"></i></span>`;
+const DD={
+  ddc:{items:C,key:"c",html:c=>`${dots(c)}<span>${c.n}<small class="fname" style="display:block;line-height:1.2">${c.g}</small></span>`},
+  ddf:{items:F,key:"f",html:f=>`<span class="fprev" style="${fstyle(f)}">Sokkai</span><span class="fname">${f.n}<br>${f.note}</span>`}
+};
+function fit(){
+  const t=$("word");t.setAttribute("font-size",100);t.setAttribute("y",350);
+  const w=t.getComputedTextLength()||1;t.setAttribute("font-size",Math.min(150,100*372/w).toFixed(1));
+  const b=t.getBBox();t.setAttribute("y",(350+(296-(b.y+b.height/2))).toFixed(1));
+  $("splash").innerHTML=$("logo").innerHTML.replace(/ id="[^"]*"/g,"");
+}
+function render(){
+  const c=C[S.c],f=F[S.f];
+  for(const id in DD){const d=DD[id],el=$(id);el.querySelector("button").innerHTML=d.html(d.items[S[d.key]]);
+    el.querySelector("ul").innerHTML=d.items.map((x,i)=>`<li role="option" id="${id}-${i}" data-i="${i}" aria-selected="${i===S[d.key]}">${d.html(x)}</li>`).join("")}
+  $("defs").innerHTML="";
+  $("blob").setAttribute("fill",c.kai);
+  $("dot").setAttribute("fill",c.kai);
+  const t=$("word");t.textContent=f.lower?"sokkai":"Sokkai";
+  t.setAttribute("fill",c.txt);t.setAttribute("font-family",f.css);t.setAttribute("font-style",f.it?"italic":"normal");t.setAttribute("font-weight",f.w||400);t.setAttribute("letter-spacing",f.ls||0);
+  $("stage").style.background=chip(c.bg);
+  fit();
+  const fl=S.bg!=="plain",ph=$("phone");
+  ph.classList.toggle("fl",fl);
+  /* Flower splash, as in the Sokkai Botanical concept: radial gradient from a lighter accent to the accent to the orb's deep end, petals drawn in the page background colour */
+  ph.style.background=fl?`radial-gradient(circle at 50% 40%, ${mixW(c.accent,.25)} 0%, ${c.accent} 58%, ${c.ot} 100%)`:chip(c.bg);
+  $("flower").style.stroke=Array.isArray(c.bg)?c.bg[0]:c.bg;
+  const ui=fl?(Array.isArray(c.bg)?c.bg[0]:c.bg):c.tp;
+  $("pbar").style.color=ui;$("phome").style.background=ui;
+  document.querySelectorAll("#bgseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.bg===(fl?"flower":"plain")));
+  try{localStorage.setItem("sokkai-pick5",JSON.stringify(S))}catch(e){}
+}
+let open=null,hi=0;
+function show(id){close();open=id;const el=$(id),ul=el.querySelector("ul");ul.hidden=false;el.querySelector("button").setAttribute("aria-expanded","true");hi=S[DD[id].key];mark();ul.focus()}
+function close(){if(!open)return;const el=$(open);el.querySelector("ul").hidden=true;el.querySelector("button").setAttribute("aria-expanded","false");open=null}
+function mark(){const ul=$(open).querySelector("ul");ul.querySelectorAll("li").forEach((l,i)=>l.classList.toggle("on",i===hi));ul.setAttribute("aria-activedescendant",open+"-"+hi);ul.children[hi]?.scrollIntoView({block:"nearest"})}
+function pick(id,i){S[DD[id].key]=i;const b=$(id).querySelector("button");close();render();b.focus()}
+for(const id in DD){const el=$(id);
+  el.querySelector("button").addEventListener("click",()=>open===id?close():show(id));
+  el.querySelector("ul").addEventListener("click",e=>{const li=e.target.closest("li");if(li)pick(id,+li.dataset.i)});
+  el.querySelector("ul").addEventListener("keydown",e=>{const n=DD[id].items.length;
+    if(e.key==="ArrowDown"){hi=(hi+1)%n;mark();e.preventDefault()}
+    else if(e.key==="ArrowUp"){hi=(hi+n-1)%n;mark();e.preventDefault()}
+    else if(e.key==="Enter"||e.key===" "){pick(id,hi);e.preventDefault()}
+    else if(e.key==="Escape"||e.key==="Tab"){const b=el.querySelector("button");close();if(e.key==="Escape")b.focus()}});
+}
+document.addEventListener("click",e=>{if(open&&!e.target.closest("#"+open))close()});
+$("bgseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.bg=b.dataset.bg;render()});
+render();
+document.fonts?.ready.then(fit);
+document.fonts?.addEventListener?.("loadingdone",fit);
+}
+</script>
+</body>
+</html>
