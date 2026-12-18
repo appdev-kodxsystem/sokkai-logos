@@ -27,6 +27,8 @@ Native iOS and Android launch screens cannot animate, which is why the animation
 
 - **Colours:** the 13 Sokkai app themes (Figma, Softer and New). The blob and dot use the theme's Kai colour. The wordmark is a deeper shade of that same colour, darkened only until it reads (3:1 contrast).
 - **Typography:** Jost Medium (current wordmark), DM Sans, Plus Jakarta Sans, Fraunces, Nunito, Google Sans Flex, SF Pro (Apple devices only; other systems show their own system font), Roboto, Inter, Open Sans, Noto Sans, and five script faces (Courgette, Norican, Leckerli One, Kaushan Script, Yellowtail).
+- **Text colour:** Toned (a deeper shade of the shape colour), Deep (the theme's text primary), Charcoal (`#3B393D`) or Black (`#1D1C1F`).
+- **Finish:** Flat, Gradient (soft diagonal light-to-dark), Soft shadow, or Satin (gradient, soft shadow and a gentle top-left sheen).
 - **Splash screen:** the logo on a phone launch screen, with the flower-line background from the Botanical concept (theme-coloured radial gradient, 12 petals at 10% opacity) or a plain light background.
 
 The last colour, font and splash background chosen are remembered in the browser.
